@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'dengar.id')</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="/css/student-dashboard.css">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -51,6 +53,7 @@
     @stack('styles')
 </head>
 <body>
+    @unless (request()->routeIs('login'))
     <header class="topbar">
         <div class="brand">
             <div class="brand-icon">
@@ -64,7 +67,10 @@
 
         @auth
             <div class="account">
-                <div>{{ auth()->user()->name }}<small>{{ ['user' => 'Siswa', 'counselor' => 'Konselor', 'admin' => 'Admin'][auth()->user()->role->name] ?? '' }}</small></div>
+                @if (auth()->user()->role === 'user')
+                    <a href="{{ route('student.profile') }}" style="color:#fff; font-size:13px; text-decoration:none; margin-right:8px;">Profil</a>
+                @endif
+                <div>{{ auth()->user()->username }}<small>{{ ['user' => 'Siswa', 'counselor' => 'Konselor', 'admin' => 'Admin'][auth()->user()->role] ?? '' }}</small></div>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button class="logout" type="submit">Logout</button>
@@ -72,6 +78,7 @@
             </div>
         @endauth
     </header>
+    @endunless
 
     @yield('content')
 

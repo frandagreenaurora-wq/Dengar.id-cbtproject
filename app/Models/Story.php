@@ -18,10 +18,14 @@ class Story extends Model
      */
     protected $fillable = [
         'user_id',
+        'story_category_id',
         'title',
         'content',
         'is_anonymous',
         'status',
+        'identity_disclosure_status',
+        'identity_requested_at',
+        'identity_disclosed_at',
     ];
 
     /**
@@ -44,6 +48,16 @@ class Story extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Get the category that the story belongs to.
+     *
+     * @return BelongsTo<StoryCategory, $this>
+     */
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(StoryCategory::class, 'story_category_id');
     }
 
     /**

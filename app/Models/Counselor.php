@@ -18,6 +18,9 @@ class Counselor extends Model
      */
     protected $fillable = [
         'user_id',
+        'name',
+        'nip',
+        'employee_number',
     ];
 
     /**
@@ -38,5 +41,65 @@ class Counselor extends Model
     public function followUps(): HasMany
     {
         return $this->hasMany(FollowUp::class);
+    }
+
+    /**
+     * Get the progress records authored by the counselor.
+     *
+     * @return HasMany<StudentProgress, $this>
+     */
+    public function progress(): HasMany
+    {
+        return $this->hasMany(StudentProgress::class);
+    }
+
+    /**
+     * Alias for progress records.
+     *
+     * @return HasMany<StudentProgress, $this>
+     */
+    public function studentProgress(): HasMany
+    {
+        return $this->progress();
+    }
+
+    /**
+     * Alias for progress records.
+     *
+     * @return HasMany<StudentProgress, $this>
+     */
+    public function progressRecords(): HasMany
+    {
+        return $this->progress();
+    }
+
+    /**
+     * Alias for progress records.
+     *
+     * @return HasMany<StudentProgress, $this>
+     */
+    public function progresses(): HasMany
+    {
+        return $this->progress();
+    }
+
+    /**
+     * Alias for progress records.
+     *
+     * @return HasMany<StudentProgress, $this>
+     */
+    public function counselingProgress(): HasMany
+    {
+        return $this->progress();
+    }
+
+    /**
+     * Alias for progress records.
+     *
+     * @return HasMany<StudentProgress, $this>
+     */
+    public function counselingProgresses(): HasMany
+    {
+        return $this->progress();
     }
 }

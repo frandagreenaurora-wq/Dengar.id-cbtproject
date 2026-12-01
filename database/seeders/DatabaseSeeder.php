@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\StoryCategory;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -15,8 +16,11 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            RoleSeeder::class,
             UserSeeder::class,
         ]);
+
+        foreach (['Academic', 'Emotional', 'Social', 'Family'] as $name) {
+            StoryCategory::firstOrCreate(['name' => $name]);
+        }
     }
 }

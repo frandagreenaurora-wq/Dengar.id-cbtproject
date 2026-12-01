@@ -1,0 +1,95 @@
+.container {
+    max-width: 960px;
+    margin: 96px auto 48px;
+    padding: 0 24px;
+}
+
+.card {
+    background: var(--card);
+    border-radius: 40px;
+    padding: 56px 53px 48px;
+}
+
+.role-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+
+.role-badge-user {
+    background: rgba(98, 29, 235, .12);
+    color: var(--purple);
+}
+
+.role-badge-counselor {
+    background: rgba(182, 235, 10, .25);
+    color: #3b5a00;
+}
+
+.role-badge-admin {
+    background: rgba(22, 50, 74, .12);
+    color: var(--navy);
+}
+
+.welcome-title {
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -.5px;
+    line-height: 1.2;
+    margin-top: 8px;
+}
+
+.welcome-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 36px;
+}
+
+.meta-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.meta-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+.meta-value {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--navy);
+    word-break: break-word;
+}
+
+.notice-box {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-top: 36px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    background: rgba(98, 29, 235, .06);
+    border: 1px solid var(--border);
+}
+
+.notice-icon {
+    font-size: 20px;
+    line-height: 1;
+}
+```<|end|><|start|>tool to=write<|channel|>analysis <|constrain|>xml<|message|><rfl:parameter name="path">
+C:\dengar-id\public\css\student-dashboard.css

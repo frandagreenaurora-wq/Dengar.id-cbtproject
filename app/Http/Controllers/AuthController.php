@@ -31,7 +31,7 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
             return $this->redirectBasedOnRole(Auth::user());
@@ -62,7 +62,7 @@ class AuthController extends Controller
      */
     protected function redirectBasedOnRole($user): RedirectResponse
     {
-        return match ($user->role?->name) {
+        return match ($user->role) {
             'admin' => redirect()->route('admin.dashboard'),
             'counselor' => redirect()->route('counselor.dashboard'),
             default => redirect()->route('user.dashboard'),

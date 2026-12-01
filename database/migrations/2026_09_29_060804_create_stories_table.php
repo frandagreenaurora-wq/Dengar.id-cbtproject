@@ -14,10 +14,11 @@ return new class extends Migration
         Schema::create('stories', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('story_category_id')->constrained('story_categories')->cascadeOnDelete();
             $table->string('title');
             $table->text('content');
             $table->boolean('is_anonymous')->default(true);
-            $table->string('status')->default('submitted');
+            $table->string('status')->default('pending');
             $table->timestamps();
         });
     }

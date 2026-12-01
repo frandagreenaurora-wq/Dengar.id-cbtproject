@@ -26,8 +26,24 @@ class FollowUp extends Model
     protected $fillable = [
         'story_id',
         'counselor_id',
+        'student_id',
         'status',
+        'consent_status',
+        'schedule_date',
+        'notes',
     ];
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'schedule_date' => 'date',
+        ];
+    }
 
     /**
      * Get the story that this follow up belongs to.
@@ -47,6 +63,16 @@ class FollowUp extends Model
     public function counselor(): BelongsTo
     {
         return $this->belongsTo(Counselor::class);
+    }
+
+    /**
+     * Get the student linked to this follow up.
+     *
+     * @return BelongsTo<Student, $this>
+     */
+    public function student(): BelongsTo
+    {
+        return $this->belongsTo(Student::class);
     }
 
     /**

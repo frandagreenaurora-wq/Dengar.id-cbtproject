@@ -4,44 +4,216 @@
 
 @push('styles')
 <style>
-    .login-page { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
-    .auth-card { width:513px; max-width:100%; min-height:633px; background:var(--card); border-radius:40px; padding:72px 53px 40px; }
 
-    label.field-label { display:block; font-size:12px; font-weight:600; color:var(--navy); }
-    .field { margin-top:22px; }
-    .control { position:relative; margin-top:18px; }
-    .control input {
-        width:100%; height:48px; padding:0 16px;
-        border:1px solid var(--border); border-radius:12px; background:#fff;
-        font:400 13px 'Poppins',sans-serif; color:var(--navy); outline:none;
-        transition:border-color .15s, box-shadow .15s;
+:root {
+    --navy: #394B6A;
+    --bg: #EAF1FC;
+    --blue: #829BCB;
+    --border: #C9D8F5;
+    --soft-blue: #AABCEB;
+    --card: #FFFFFF;
+    --muted: #8291A8;
+    --danger: #E16B73;
+    --lime: #394B6A;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--bg);
+    position: relative;
+}
+
+.login-logo {
+    position: absolute;
+    top: 24px;
+    left: 28px;
+    font: 700 26px 'Poppins', sans-serif;
+    letter-spacing: -.5px;
+    line-height: 1;
+}
+
+.login-logo .dark { color: #1e3a8a; }
+.login-logo .light { color: #3b82f6; }
+
+.auth-card {
+    width: 513px;
+    max-width: 100%;
+    min-height: 633px;
+    background: var(--card);
+    border-radius: 40px;
+    padding: 72px 53px 40px;
+    box-shadow: 0 12px 40px rgba(57, 75, 106, 0.07);
+}
+
+label.field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+.field {
+    margin-top: 22px;
+}
+
+.control {
+    position: relative;
+    margin-top: 18px;
+}
+
+.control input {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #FFFFFF;
+    font: 400 13px 'Poppins', sans-serif;
+    color: var(--navy);
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.control input::placeholder {
+    color: #A3AEBF;
+}
+
+.control input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(130, 155, 203, .18);
+}
+
+.control.has-icon input {
+    padding-right: 48px;
+}
+
+.toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+}
+
+.toggle:focus-visible {
+    outline: 2px solid var(--blue);
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.remember input {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: #FFFFFF;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+.remember input:checked {
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+.remember input:checked::after {
+    content: '';
+    width: 8px;
+    height: 4px;
+    border: 2px solid #FFFFFF;
+    border-top: 0;
+    border-right: 0;
+    transform: rotate(-45deg) translate(1px, -1px);
+}
+
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 12px 0 0 -3px;
+    color: var(--danger);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.alert svg {
+    flex: none;
+}
+
+.alert p {
+    max-width: 280px;
+}
+
+.btn {
+    width: 100%;
+    height: 44px;
+    margin-top: 20px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--navy);
+    color: #FFFFFF;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font: 600 13px 'Poppins', sans-serif;
+    transition: background .2s, transform .2s;
+}
+
+.btn:hover {
+    background: var(--blue);
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+}
+
+.help {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+@media (max-width: 560px) {
+    .auth-card {
+        padding: 56px 28px 32px;
+        border-radius: 32px;
+        min-height: 0;
     }
-    .control input::placeholder { color:#A3AEBF; }
-    .control input:focus { border-color:var(--purple); box-shadow:0 0 0 3px rgba(98,29,235,.15); }
-    .control.has-icon input { padding-right:48px; }
-    .toggle { position:absolute; right:8px; top:50%; transform:translateY(-50%); width:32px; height:32px; border:0; background:none; cursor:pointer; display:grid; place-items:center; border-radius:8px; }
-    .toggle:focus-visible { outline:2px solid var(--purple); }
+}
 
-    .remember { display:flex; align-items:center; gap:10px; margin-top:12px; font-size:11px; color:var(--muted); cursor:pointer; }
-    .remember input { appearance:none; width:16px; height:16px; border:1px solid var(--border); border-radius:4px; background:#fff; cursor:pointer; display:grid; place-items:center; }
-    .remember input:checked { background:var(--purple); border-color:var(--purple); }
-    .remember input:checked::after { content:''; width:8px; height:4px; border:2px solid #fff; border-top:0; border-right:0; transform:rotate(-45deg) translate(1px,-1px); }
-
-    .alert { display:flex; align-items:center; gap:6px; margin:12px 0 0 -3px; color:var(--danger); font-size:11px; line-height:1.5; }
-    .alert svg { flex:none; }
-    .alert p { max-width:280px; }
-
-    .btn { width:100%; height:44px; margin-top:20px; border:0; border-radius:10px; background:var(--lime); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; font:600 13px 'Poppins',sans-serif; transition:filter .15s; }
-    .btn:hover { filter:brightness(.95); }
-    .btn:focus-visible { outline:2px solid var(--navy); outline-offset:2px; }
-    .help { text-align:center; font-size:11px; color:var(--muted); margin-top:10px; }
-
-    @media (max-width:560px) { .auth-card { padding:56px 28px 32px; border-radius:32px; min-height:0; } }
 </style>
 @endpush
 
 @section('content')
 <div class="login-page">
+    <div class="login-logo">
+        <span class="dark">dengar</span><span class="light">.id</span>
+    </div>
     <main class="auth-card">
         <h1>Welcome back</h1>
         <p class="subtitle">Masuk menggunakan akun sekolahmu untuk melanjutkan.</p>

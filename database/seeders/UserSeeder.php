@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Counselor;
-use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -15,42 +14,35 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        $userRole = Role::firstOrCreate(['name' => 'user']);
-        $counselorRole = Role::firstOrCreate(['name' => 'counselor']);
-        $adminRole = Role::firstOrCreate(['name' => 'admin']);
-
         // Test User
-        User::firstOrCreate(
+        User::updateOrCreate(
             ['email' => 'frandagreen@gmail.com'],
             [
-                'role_id' => $userRole->id,
-                'name' => 'Regular User',
                 'username' => 'user',
                 'password' => 'frandagreen',
+                'id_role' => 3,
             ]
         );
 
         // Test Counselor
-        $counselor = User::firstOrCreate(
+        $counselor = User::updateOrCreate(
             ['email' => 'counselor@dengar.id'],
             [
-                'role_id' => $counselorRole->id,
-                'name' => 'School Counselor',
                 'username' => 'counselor',
-                'password' => Hash::make('password'),
+                'password' => 'konselor',
+                'id_role' => 2,
             ]
         );
 
         Counselor::firstOrCreate(['user_id' => $counselor->id]);
 
         // Test Admin
-        User::firstOrCreate(
+        User::updateOrCreate(
             ['email' => 'admin@dengar.id'],
             [
-                'role_id' => $adminRole->id,
-                'name' => 'Administrator',
                 'username' => 'admin',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('admin'),
+                'id_role' => 1,
             ]
         );
     }

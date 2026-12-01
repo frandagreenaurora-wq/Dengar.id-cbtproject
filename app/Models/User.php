@@ -5,8 +5,8 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -22,11 +22,10 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'role_id',
-        'name',
         'username',
         'email',
         'password',
+        'id_role',
     ];
 
     /**
@@ -36,8 +35,14 @@ class User extends Authenticatable
      */
     protected $hidden = [
         'password',
-        'remember_token',
     ];
+
+    /**
+     * The "updated at" timestamp column is no longer present.
+     *
+     * @var string|null
+     */
+    const UPDATED_AT = null;
 
     /**
      * Get the attributes that should be cast.
@@ -47,19 +52,20 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
     }
 
     /**
-     * Get the role associated with the user.
-     *
-     * @return BelongsTo<Role, $this>
+     * Determine role from id_role column.
      */
-    public function role(): BelongsTo
+    public function getRoleAttribute(): string
     {
-        return $this->belongsTo(Role::class);
+        return match ((int) ($this->id_role ?? 3)) {
+            1 => 'admin',
+            2 => 'counselor',
+            default => 'user',
+        };
     }
 
     /**
@@ -70,6 +76,86 @@ class User extends Authenticatable
     public function counselor(): HasOne
     {
         return $this->hasOne(Counselor::class);
+    }
+
+    /**
+     * Get the student profile associated with the user.
+     *
+     * @return HasOne<Student, $this>
+     */
+    public function student(): HasOne
+    {
+        return $this->hasOne(Student::class);
+    }
+
+    /**
+     * Get the counseling progress records for the student user.
+     *
+     * @return HasManyThrough<StudentProgress, Student, $this>
+     */
+    public function progress(): HasManyThrough
+    {
+        return $this->hasManyThrough(StudentProgress::class, Student::class);
+    }
+
+    /**
+     * Alias for progress records.
+     *
+     * @return HasManyThrough<StudentProgress, Student, $this>
+     */
+    public function studentProgress(): HasManyThrough
+    {
+        return $this->progress();
+    }
+
+    /**
+     * Alias for progress records.
+     *
+     * @return HasManyThrough<StudentProgress, Student, $this>
+     */
+    public function progressRecords(): HasManyThrough
+    {
+        return $this->progress();
+    }
+
+    /**
+     * Alias for progress records.
+     *
+     * @return HasManyThrough<StudentProgress, Student, $this>
+     */
+    public function progresses(): HasManyThrough
+    {
+        return $this->progress();
+    }
+
+    /**
+     * Alias for progress records.
+     *
+     * @return HasManyThrough<StudentProgress, Student, $this>
+     */
+    public function counselingProgress(): HasManyThrough
+    {
+        return $this->progress();
+    }
+
+    /**
+     * Alias for progress records.
+     *
+     * @return HasManyThrough<StudentProgress, Student, $this>
+     */
+    public function counselingProgresses(): HasManyThrough
+    {
+        return $this->progress();
+    }
+
+    /**
+     * Alias for progress records.
+     *
+     * @return HasManyThrough<StudentProgress, Student, $this>
+     */
+    public function progressTimeline(): HasManyThrough
+    {
+        return $this->progress();
     }
 
     /**
@@ -93,34 +179,20 @@ class User extends Authenticatable
     }
 
     /**
-     * Check if the user has a specific role.
+     * Remember-me is disabled because the remember_token column was removed.
      */
-    public function hasRole(string $role): bool
+    public function getRememberToken(): ?string
     {
-        return $this->role?->name === $role;
+        return null;
     }
 
-    /**
-     * Check if the user is a standard user (student).
-     */
-    public function isUser(): bool
+    public function setRememberToken($value): void
     {
-        return $this->hasRole('user');
+        // no-op: column removed
     }
 
-    /**
-     * Check if the user is a counselor.
-     */
-    public function isCounselor(): bool
+    public function getRememberTokenName(): string
     {
-        return $this->hasRole('counselor');
-    }
-
-    /**
-     * Check if the user is an admin.
-     */
-    public function isAdmin(): bool
-    {
-        return $this->hasRole('admin');
+        return 'remember_token';
     }
 }
