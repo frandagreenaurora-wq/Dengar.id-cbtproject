@@ -62,7 +62,7 @@ class CounselorScheduleController extends Controller
         $followUp->update([
             'schedule_date' => $validated['schedule_date'],
             'notes' => $validated['notes'] ?? null,
-            'status' => 'scheduled',
+            'status' => 'scheduled', //perubahan status follow-up menjadi scheduled
         ]);
 
         $student = $followUp->story?->user;

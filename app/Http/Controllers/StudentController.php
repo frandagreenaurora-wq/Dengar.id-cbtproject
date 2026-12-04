@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Exports\StudentsExport;
+use App\Imports\StudentsImport;
 use App\Models\Student;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -123,5 +124,20 @@ class StudentController extends Controller
     public function export()
     {
         return Excel::download(new StudentsExport, 'students.xlsx');
+    }
+
+    public function import(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'file' => ['required', 'file', 'mimes:xlsx,xls,csv', 'max:5120'],
+        ]);
+
+        $import = new StudentsImport;
+        Excel::import($import, $request->file('file'));
+
+        return redirect()->route('admin.students.index')->with(
+            'success',
+            "Import siswa selesai: {$import->importedCount} data ditambahkan, {$import->skippedCount} data dilewati."
+        );
     }
 }

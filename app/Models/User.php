@@ -179,6 +179,16 @@ class User extends Authenticatable
     }
 
     /**
+     * Get the testimonials submitted by the user.
+     *
+     * @return HasMany<Testimonial, $this>
+     */
+    public function testimonials(): HasMany
+    {
+        return $this->hasMany(Testimonial::class);
+    }
+
+    /**
      * Remember-me is disabled because the remember_token column was removed.
      */
     public function getRememberToken(): ?string

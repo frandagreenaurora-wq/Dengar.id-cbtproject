@@ -10,19 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    {{--
-    ==========================================================
-    TEMPEL ROUTE DI SINI
-    ----------------------------------------------------------
-    Isi nama route Laravel kamu di array di bawah ini.
-    Selama route belum dibuat, link otomatis jadi "#"
-    sehingga halaman tidak error.
-
-    Halaman ini dibuka dari tombol "Lihat Detail" di
-    Kotak Masuk Cerita, jadi key 'detail' memakai nama route
-    yang sama dengan key 'detail' pada halaman kotak masuk.
-    ==========================================================
-    --}}
+    
     @php
         $routeNames = [
             'beranda'    => 'counselor.dashboard',      // beranda konselor

@@ -37,8 +37,6 @@ class AuthController extends Controller
             return $this->redirectBasedOnRole(Auth::user());
         }
 
-        // Pesan ini tidak ditampilkan langsung; view login memakai
-        // teks tetap sesuai desain saat $errors->any() bernilai true.
         return back()->withErrors([
             'email' => 'The provided credentials do not match our records.',
         ])->onlyInput('email');

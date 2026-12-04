@@ -19,6 +19,7 @@
             'ubah'     => 'admin.counselors.update',
             'hapus'    => 'admin.counselors.destroy',
             'export'   => 'admin.counselors.export',
+            'import'   => 'admin.counselors.import',
             'siswa'    => 'admin.students.index',
             'kategori' => 'admin.story-categories.index',
             'logout'   => 'logout',
@@ -159,6 +160,7 @@
                     <p class="page-sub">Kelola akun konselor sekolah.</p>
                 </div>
                 <div class="head-actions">
+                    <button type="button" class="btn btn-light" id="btnImport">Import Excel</button>
                     <a href="{{ $url('export') }}" class="btn btn-light">Export Excel</a>
                     <button type="button" class="btn btn-dark" id="btnTambah">+ Tambah Konselor</button>
                 </div>
@@ -204,6 +206,26 @@
                     </div>
                 </form>
                         </dialog>
+
+            {{-- Dialog Import Excel --}}
+            <dialog id="dlgImport" class="dlg-modal" aria-labelledby="importJudul" style="margin:auto; width:min(92vw,440px); padding:22px; border:0; border-radius:14px; color:var(--text); box-shadow:0 24px 60px rgba(30,40,80,.25);">
+                <h3 id="importJudul" style="font-size:.9rem; color:var(--navy);">Import Data Konselor</h3>
+                <p style="margin-top:4px; font-size:.65rem; color:var(--muted);">Unggah file Excel (.xlsx, .xls, atau .csv) sesuai format kolom.</p>
+                <form method="POST" action="{{ $url('import') }}" enctype="multipart/form-data" style="margin-top:16px; display:flex; flex-direction:column; gap:12px;">
+                    @csrf
+                    <input type="file" name="file" accept=".xlsx,.xls,.csv" required class="field" style="padding:7px 10px;">
+                    @error('file')
+                        <div style="font-size:.65rem; color:#d6453f;">{{ $message }}</div>
+                    @enderror
+                    <p style="font-size:.62rem; line-height:1.5; color:var(--muted); background:#f5f7fc; padding:8px 10px; border-radius:8px;">
+                        Header kolom: <strong>Nama</strong>, <strong>Email</strong>, <strong>NIP</strong>, dan <strong>Password</strong> (opsional, default: <code>password123</code>). Email atau NIP yang sudah ada akan dilewati.
+                    </p>
+                    <div style="display:flex; justify-content:flex-end; gap:10px;">
+                        <button type="button" class="btn btn-light" id="importBatal" style="height:34px;">Batal</button>
+                        <button type="submit" class="btn btn-dark" style="height:34px;">Import Data</button>
+                    </div>
+                </form>
+            </dialog>
 
             {{-- Dialog Ubah Konselor --}}
             <dialog id="dlgUbah" class="dlg-modal" aria-labelledby="ubahJudul" style="margin:auto; width:min(92vw,480px); padding:22px; border:0; border-radius:14px; color:var(--text); box-shadow:0 24px 60px rgba(30,40,80,.25);">
@@ -303,6 +325,19 @@
     dlgUbah.addEventListener('click', function (e) {
         if (e.target === dlgUbah) { if (dlgUbah.close) dlgUbah.close(); else dlgUbah.removeAttribute('open'); }
     });
+    var dlgImport = document.getElementById('dlgImport');
+    document.getElementById('btnImport').addEventListener('click', function () {
+        if (dlgImport.showModal) dlgImport.showModal(); else dlgImport.setAttribute('open', '');
+    });
+    document.getElementById('importBatal').addEventListener('click', function () {
+        if (dlgImport.close) dlgImport.close(); else dlgImport.removeAttribute('open');
+    });
+    dlgImport.addEventListener('click', function (e) {
+        if (e.target === dlgImport) { if (dlgImport.close) dlgImport.close(); else dlgImport.removeAttribute('open'); }
+    });
+    @if ($errors->has('file'))
+        if (dlgImport.showModal) dlgImport.showModal(); else dlgImport.setAttribute('open', '');
+    @endif
 })();
 </script>
 </body>

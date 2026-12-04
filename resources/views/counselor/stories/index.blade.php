@@ -10,15 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    {{--
-    ==========================================================
-    TEMPEL ROUTE DI SINI
-    ----------------------------------------------------------
-    Isi nama route Laravel kamu di array di bawah ini.
-    Selama route belum dibuat, link otomatis jadi "#"
-    sehingga halaman tidak error.
-    ==========================================================
-    --}}
+
     @php
         $routeNames = [
             'beranda'    => 'counselor.dashboard',      // beranda konselor
@@ -37,7 +29,6 @@
             return $param !== null ? route($name, $param) : route($name);
         };
 
-        // ---------- Data (kirim dari controller; nilai di bawah hanyalah cadangan/contoh) ----------
         $active  = $active ?? 'kotakMasuk';
         $nama    = $nama ?? (auth()->user()->name ?? 'Rina Wulandari');
         $jabatan = $jabatan ?? 'Guru BK';

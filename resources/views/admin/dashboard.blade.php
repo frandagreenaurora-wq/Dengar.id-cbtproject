@@ -10,23 +10,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    {{--
-    ==========================================================
-    TEMPEL ROUTE DI SINI
-    ----------------------------------------------------------
-    Isi nama route Laravel kamu di array di bawah ini.
-    Selama route belum dibuat, link otomatis jadi "#"
-    sehingga halaman tidak error.
-    ==========================================================
-    --}}
+
     @php
         $routeNames = [
-            'beranda'  => 'admin.dashboard',            // halaman ini (GET)
-            'siswa'    => 'admin.students.index',       // data siswa
-            'konselor' => 'admin.counselors.index',     // data konselor
-            'kategori' => 'admin.story-categories.index', // kategori cerita
-            'profil'   => 'admin.dashboard',            // profil admin (belum ada halaman terpisah)
-            'logout'   => 'logout',                     // route logout (method POST)
+            'beranda'  => 'admin.dashboard',
+            'siswa'    => 'admin.students.index',
+            'konselor' => 'admin.counselors.index',
+            'kategori' => 'admin.story-categories.index',
+            'profil'   => 'admin.dashboard',
+            'logout'   => 'logout',
         ];
 
         $url = function (string $key, $param = null) use ($routeNames) {
@@ -37,19 +29,7 @@
             return $param !== null ? route($name, $param) : route($name);
         };
 
-        // ---------- Data (kirim dari controller; nilai di bawah hanyalah cadangan/contoh) ----------
-        $active  = $active ?? 'beranda';
-        $nama    = $nama ?? (auth()->user()->name ?? 'Admin');
-        $jabatan = $jabatan ?? 'Admin sekolah';
-        $sapaan  = $sapaan ?? 'Ibu Dewi';
-        $sekolah = $sekolah ?? 'SMK Wikrama Bogor';
 
-        $totalSiswa    = $totalSiswa ?? 6;
-
-        $totalKonselor = $totalKonselor ?? 3;
-
-        $kategoriList  = $kategoriList ?? ['Akademik', 'PKL', 'Pertemanan'];
-        $totalKategori = $totalKategori ?? count($kategoriList);
     @endphp
 
     <style>

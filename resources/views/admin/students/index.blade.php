@@ -10,34 +10,21 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    {{--
-    ==========================================================
-    TEMPEL ROUTE DI SINI
-    ----------------------------------------------------------
-    Isi nama route Laravel kamu di array di bawah ini.
-    Selama route belum dibuat, link otomatis jadi "#".
 
-    Khusus 'data' (sumber Yajra DataTables):
-      - Jika route 'data' ada      -> tabel memakai server-side Yajra.
-      - Jika route 'data' belum ada -> tabel memakai data contoh
-        (client-side) supaya tampilan tetap bisa dilihat.
-
-    Route yang menerima parameter id: 'perbarui' (PUT) dan 'hapus' (DELETE).
-    ==========================================================
-    --}}
     @php
         $routeNames = [
-            'beranda'  => 'admin.dashboard',          // TEMPEL: beranda admin
-            'siswa'    => 'admin.students.index',      // TEMPEL: halaman ini (GET)
-            'data'     => 'admin.students.data',       // TEMPEL: endpoint Yajra DataTables (GET/JSON)
-            'simpan'   => 'admin.students.store',      // TEMPEL: simpan siswa baru dari pop up "Tambah Siswa" (POST)
-            'perbarui' => 'admin.students.update',     // TEMPEL: simpan perubahan dari pop up "Ubah Siswa" (PUT, param id)
-            'hapus'    => 'admin.students.destroy',    // TEMPEL: link "Hapus" (DELETE, param id)
-            'export'   => 'admin.students.export',     // TEMPEL: tombol "Export Excel"
-            'konselor' => 'admin.counselors.index',   // TEMPEL: data konselor
-            'kategori' => 'admin.story-categories.index',   // TEMPEL: kategori cerita
-            'profil'   => 'admin.dashboard',           // TEMPEL: profil admin (opsional)
-            'logout'   => 'logout',                 // TEMPEL: route logout (method POST)
+            'beranda'  => 'admin.dashboard',
+            'siswa'    => 'admin.students.index',
+            'data'     => 'admin.students.data',
+            'simpan'   => 'admin.students.store',
+            'perbarui' => 'admin.students.update',
+            'hapus'    => 'admin.students.destroy',
+            'export'   => 'admin.students.export',
+            'import'   => 'admin.students.import',
+            'konselor' => 'admin.counselors.index',
+            'kategori' => 'admin.story-categories.index',
+            'profil'   => 'admin.dashboard',
+            'logout'   => 'logout',
         ];
 
         $url = function (string $key, $param = null) use ($routeNames) {
@@ -668,6 +655,7 @@
                 </div>
 
                 <div class="head-actions">
+                    <button type="button" class="btn btn-light" id="btnImport" aria-haspopup="dialog">Import Excel</button>
                     <a href="{{ $url('export') }}" class="btn btn-light">Export Excel</a>
                     <button type="button" class="btn btn-dark" id="btnTambah" aria-haspopup="dialog">+ Tambah Siswa</button>
                 </div>
@@ -859,6 +847,37 @@
             <div class="dlg-actions">
                 <button type="button" class="btn btn-light" id="ubahBatal">Batal</button>
                 <button type="submit" class="btn btn-dark">Simpan Perubahan</button>
+            </div>
+        </form>
+    </div>
+</dialog>
+
+{{-- Dialog Import Excel --}}
+<dialog id="dlgImport" class="dlg-modal" aria-labelledby="importJudul">
+    <div class="dlg-box">
+        <div class="dlg-head">
+            <div>
+                <h3 id="importJudul">Import Data Siswa</h3>
+                <p class="dlg-sub">Unggah file Excel (.xlsx, .xls, atau .csv) sesuai format kolom.</p>
+            </div>
+            <button type="button" class="dlg-close" id="importTutup" aria-label="Tutup">×</button>
+        </div>
+
+        <form method="POST" action="{{ $url('import') }}" enctype="multipart/form-data">
+            @csrf
+            <div class="dlg-field" style="margin-top:18px;">
+                <label for="import_file_siswa">File Excel</label>
+                <input type="file" id="import_file_siswa" name="file" accept=".xlsx,.xls,.csv" class="field" style="padding:8px 10px;" required>
+                @error('file') <div class="field-err">{{ $message }}</div> @enderror
+            </div>
+
+            <div class="dlg-note" role="note">
+                Header kolom: <strong>Nama</strong>, <strong>Email</strong>, <strong>NIS</strong>, <strong>Rayon</strong>, dan <strong>Password</strong> (opsional, default: <code>password123</code>). Email atau NIS yang sudah ada akan dilewati.
+            </div>
+
+            <div class="dlg-actions">
+                <button type="button" class="btn btn-light" id="importBatal">Batal</button>
+                <button type="submit" class="btn btn-dark">Import Data</button>
             </div>
         </form>
     </div>
@@ -1111,6 +1130,23 @@
     @endif
 
     @if ($errors->any() && old('_form') === 'ubah')
+    @endif
+
+    var dlgImport = document.getElementById('dlgImport');
+    var btnImport = document.getElementById('btnImport');
+    function tutupImport() {
+        if (dlgImport.close) { dlgImport.close(); } else { dlgImport.removeAttribute('open'); }
+    }
+    btnImport.addEventListener('click', function () {
+        if (dlgImport.showModal) { dlgImport.showModal(); } else { dlgImport.setAttribute('open', ''); }
+    });
+    document.getElementById('importTutup').addEventListener('click', tutupImport);
+    document.getElementById('importBatal').addEventListener('click', tutupImport);
+    dlgImport.addEventListener('click', function (e) {
+        if (e.target === dlgImport) tutupImport();
+    });
+    @if ($errors->has('file'))
+        if (dlgImport.showModal) { dlgImport.showModal(); } else { dlgImport.setAttribute('open', ''); }
     @endif
 })();
 </script>

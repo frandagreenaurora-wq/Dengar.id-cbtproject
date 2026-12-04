@@ -10,15 +10,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    
     <?php
         $routeNames = [
-            'beranda'    => 'user.dashboard',            // halaman beranda siswa
-            'tulis'      => 'student.stories.create',    // halaman ini (GET)
-            'kirim'      => 'student.stories.store',     // simpan cerita (POST)
-            'notifikasi' => 'student.notifications.index',// halaman notifikasi
-            'profil'     => 'student.profile',           // profil & perkembangan
-            'logout'     => 'logout',                    // route logout (method POST)
+            'beranda'    => 'user.dashboard',
+            'tulis'      => 'student.stories.create',
+            'kirim'      => 'student.stories.store',
+            'notifikasi' => 'student.notifications.index',
+            'profil'     => 'student.profile',
+            'logout'     => 'logout',
         ];
 
         $url = function (string $key, $param = null) use ($routeNames) {

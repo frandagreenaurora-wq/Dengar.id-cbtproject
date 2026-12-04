@@ -34,7 +34,6 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->foreignId('role_id')->nullable()->constrained('roles')->cascadeOnDelete();
             $table->string('name')->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->rememberToken();

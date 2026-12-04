@@ -382,6 +382,111 @@
             .topbar .title { display: none; }
             .content { padding: 20px 16px 32px; }
         }
+
+        /* Pop up notifikasi baru */
+        .notif-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(47, 61, 94, .45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 60;
+        }
+        .notif-modal-backdrop.is-open { display: flex; }
+        .notif-modal {
+            width: 100%;
+            max-width: 400px;
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(47, 61, 94, .2);
+        }
+        .notif-modal-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .notif-modal-ico {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #e9eefb;
+            color: var(--navy);
+            display: grid;
+            place-items: center;
+            flex: none;
+        }
+        .notif-modal h3 { font-size: .95rem; font-weight: 700; color: var(--navy); }
+        .notif-modal p { margin-top: 10px; font-size: .7rem; line-height: 1.6; color: var(--muted); }
+        .notif-modal-actions {
+            margin-top: 18px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        .notif-btn {
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: .68rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--navy);
+        }
+        .notif-btn.primary {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: #fff;
+        }
+        .notif-btn.primary:hover { background: #26324f; }
+
+        /* Testimoni di Dashboard Siswa */
+        .testi-card { margin-top: 18px; }
+        .testi-alert-ok { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: #e4f3ea; color: #25613f; font-size: .7rem; font-weight: 500; }
+        .testi-alert-err { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: #fbe3e3; color: #a63a3a; font-size: .7rem; font-weight: 500; }
+        .testi-form { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+        .testi-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+        .testi-form label { font-size: .68rem; font-weight: 600; color: var(--navy); }
+        .testi-form select,
+        .testi-form textarea {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: .72rem;
+            color: var(--text);
+            background: #fff;
+        }
+        .testi-form select { max-width: 220px; }
+        .testi-form textarea { min-height: 82px; resize: vertical; }
+        .testi-check { display: inline-flex; align-items: center; gap: 8px; font-size: .68rem; color: var(--muted); cursor: pointer; }
+        .testi-actions { display: flex; justify-content: flex-end; }
+        .testi-submit {
+            padding: 9px 18px;
+            border-radius: 10px;
+            border: 0;
+            background: var(--navy);
+            color: #fff;
+            font-family: inherit;
+            font-size: .7rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .testi-submit:hover { background: #26324f; }
+        .testi-lock {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: #f5f7fc;
+            font-size: .68rem;
+            line-height: 1.6;
+            color: var(--muted);
+        }
     </style>
 </head>
 <body>
@@ -563,9 +668,100 @@
                 </article>
 
             </section>
+
+            
+            <article class="card panel testi-card" aria-label="Testimoni siswa">
+                <div class="panel-head">
+                    <h3>Bagikan Tanggapanmu</h3>
+                    <span style="font-size:.62rem; color:var(--muted);">Tampil di halaman utama Dengar.id</span>
+                </div>
+
+                <?php if(session('success')): ?>
+                    <div class="testi-alert-ok" role="status"><?php echo e(session('success')); ?></div>
+                <?php endif; ?>
+                <?php if(session('error')): ?>
+                    <div class="testi-alert-err" role="alert"><?php echo e(session('error')); ?></div>
+                <?php endif; ?>
+                <?php $__errorArgs = ['content'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?>
+                    <div class="testi-alert-err" role="alert"><?php echo e($message); ?></div>
+                <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+
+                <?php if($hasProgress ?? false): ?>
+                    <form method="POST" action="<?php echo e(route('student.testimonials.store')); ?>" class="testi-form">
+                        <?php echo csrf_field(); ?>
+                        <div class="testi-row">
+                            <div>
+                                <label for="rating" style="display:block; margin-bottom:4px;">Penilaian</label>
+                                <select id="rating" name="rating">
+                                    <option value="5" selected>★★★★★ (5 - Sangat Membantu)</option>
+                                    <option value="4">★★★★☆ (4 - Membantu)</option>
+                                    <option value="3">★★★☆☆ (3 - Cukup)</option>
+                                    <option value="2">★★☆☆☆ (2 - Kurang)</option>
+                                    <option value="1">★☆☆☆☆ (1 - Perlu Perbaikan)</option>
+                                </select>
+                            </div>
+                            <label class="testi-check" style="margin-top:16px;">
+                                <input type="hidden" name="is_anonymous" value="0">
+                                <input type="checkbox" name="is_anonymous" value="1" checked>
+                                Tampilkan sebagai <strong>Siswa Anonim</strong>
+                            </label>
+                        </div>
+
+                        <div>
+                            <label for="testi_content" style="display:block; margin-bottom:6px;">Ceritakan pengalaman konselingmu</label>
+                            <textarea id="testi_content" name="content" maxlength="500" placeholder="Bagaimana pengalamanmu setelah berkonsultasi langsung dengan Guru BK melalui Dengar.id?" required><?php echo e(old('content')); ?></textarea>
+                        </div>
+
+                        <div class="testi-actions">
+                            <button type="submit" class="testi-submit">Kirim Testimoni</button>
+                        </div>
+                    </form>
+                <?php else: ?>
+                    <div class="testi-lock">
+                        Fitur testimoni akan terbuka setelah kamu mengikuti sesi konseling langsung dan memiliki minimal <strong>1 catatan progress</strong> dari Guru BK.
+                    </div>
+                <?php endif; ?>
+            </article>
         </main>
     </div>
 </div>
+
+<?php if(($notifBaru ?? 0) > 0): ?>
+<div class="notif-modal-backdrop is-open" id="notifPopup" role="dialog" aria-modal="true" aria-labelledby="notifPopupTitle">
+    <div class="notif-modal">
+        <div class="notif-modal-head">
+            <span class="notif-modal-ico">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            </span>
+            <h3 id="notifPopupTitle">Notifikasi Baru</h3>
+        </div>
+        <p>Kamu memiliki <strong><?php echo e($notifBaru); ?></strong> notifikasi baru yang belum dibaca. Silakan cek halaman notifikasi untuk melihat detailnya.</p>
+        <div class="notif-modal-actions">
+            <button type="button" class="notif-btn" id="closeNotifPopup">Nanti Saja</button>
+            <a href="<?php echo e($url('notifikasi')); ?>" class="notif-btn primary">Lihat Notifikasi</a>
+        </div>
+    </div>
+</div>
+<script>
+    (function () {
+        var popup = document.getElementById('notifPopup');
+        var btnClose = document.getElementById('closeNotifPopup');
+        if (!popup) return;
+        function closePopup() { popup.classList.remove('is-open'); }
+        btnClose.addEventListener('click', closePopup);
+        popup.addEventListener('click', function (e) {
+            if (e.target === popup) closePopup();
+        });
+    })();
+</script>
+<?php endif; ?>
 </body>
 </html>
 <?php /**PATH C:\dengar-id\resources\views/student/dashboard.blade.php ENDPATH**/ ?>

@@ -12,13 +12,13 @@
 
     @php
         $routeNames = [
-            'beranda'    => 'counselor.dashboard',      // beranda konselor
-            'kotakMasuk' => 'counselor.stories.index',  // kotak masuk cerita
-            'jadwal'     => 'counselor.schedules.index',// halaman ini
-            'profil'     => 'counselor.profile',      // profil akun (belum ada halaman terpisah)
-            'detail'     => 'counselor.stories.show',   // detail cerita (param id)
-            'store'      => 'counselor.schedules.store', // simpan jadwal (POST, param followUp)
-            'logout'     => 'logout',                   // route logout (method POST)
+            'beranda'    => 'counselor.dashboard',
+            'kotakMasuk' => 'counselor.stories.index',
+            'jadwal'     => 'counselor.schedules.index',
+            'profil'     => 'counselor.profile',
+            'detail'     => 'counselor.stories.show',
+            'store'      => 'counselor.schedules.store',
+            'logout'     => 'logout',                   
         ];
 
         $url = function (string $key, $param = null) use ($routeNames) {

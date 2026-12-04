@@ -10,19 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    {{--
-    ==========================================================
-    TEMPEL ROUTE DI SINI
-    ----------------------------------------------------------
-    Isi nama route Laravel kamu di array di bawah ini.
-    Selama route belum dibuat, link/form otomatis memakai "#"
-    sehingga halaman tidak error.
 
-    Route yang menerima parameter (id notifikasi):
-      - konfirmasi  -> POST, contoh: /siswa/notifikasi/{id}/konfirmasi
-      - tunda       -> POST, contoh: /siswa/notifikasi/{id}/tunda
-    ==========================================================
-    --}}
     @php
         $routeNames = [
             'beranda'    => 'user.dashboard',                // halaman beranda siswa
@@ -42,44 +30,7 @@
             return $param !== null ? route($name, $param) : route($name);
         };
 
-        // Data (kirim dari controller; nilai di bawah hanyalah cadangan/contoh)
-        $active = $active ?? 'notifikasi';
-        $nama   = $nama ?? (auth()->user()->name ?? 'Nadia Putri');
-        $kelas  = $kelas ?? 'Siswa • PPLG XI-2';
 
-        /*
-         * Struktur tiap item notifikasi:
-         *  id, tipe ('identitas' | 'jadwal' | lainnya), judul, pengirim, tanggal,
-         *  cerita (judul cerita terkait), pesan,
-         *  status ('menunggu' | 'dikonfirmasi' | 'ditunda')
-         */
-        $notifikasi = $notifikasi ?? [
-            [
-                'id' => 1, 'tipe' => 'identitas',
-                'judul' => 'Permintaan pembukaan identitas',
-                'pengirim' => 'Ibu Rina • Guru BK', 'tanggal' => '18 November 2024',
-                'cerita' => 'Cemas menjelang persiapan PKL',
-                'pesan' => 'Saya ingin mendampingimu lebih lanjut melalui sesi konseling. Apakah kamu bersedia membagikan identitasmu?',
-                'status' => 'menunggu',
-            ],
-            [
-                'id' => 2, 'tipe' => 'jadwal',
-                'judul' => 'Mari bicara lebih lanjut',
-                'pengirim' => 'Ibu Rina • Guru BK', 'tanggal' => '16 November 2024',
-                'cerita' => 'Sulit fokus saat belajar',
-                'pesan' => 'Guru BK meminta izin untuk mengenalmu dan menjadwalkan pendampingan yang sesuai.',
-                'status' => 'menunggu',
-            ],
-        ];
-
-        $jumlahBaru = $jumlahBaru ?? collect($notifikasi)->where('status', 'menunggu')->count();
-
-        $statusLabel = [
-            'menunggu'     => 'Menunggu konfirmasi',
-            'dikonfirmasi' => 'Sudah dikonfirmasi',
-            'ditunda'      => 'Ditunda',
-            'informasi'    => 'Informasi',
-        ];
     @endphp
 
     <style>

@@ -25,6 +25,14 @@ class CounselorDashboardController extends Controller
         $ceritaMasuk = Story::query()->count();
         $ceritaMasukInfo = 'Cerita dalam kotak masuk';
 
+        $ceritaBaru = Story::query()->doesntHave('followUps')->count();
+        $siapDijadwalkan = FollowUp::query()
+            ->where('counselor_id', $counselor?->id)
+            ->where('consent_status', 'approved')
+            ->where('status', '!=', 'scheduled')
+            ->count();
+        $notifBaru = $ceritaBaru + $siapDijadwalkan;
+
         $tindakLanjut = FollowUp::query()
             ->where('counselor_id', $counselor?->id)
             ->where('consent_status', 'pending')
@@ -89,6 +97,9 @@ class CounselorDashboardController extends Controller
             'tanggal' => $tanggal,
             'ceritaMasuk' => $ceritaMasuk,
             'ceritaMasukInfo' => $ceritaMasukInfo,
+            'ceritaBaru' => $ceritaBaru,
+            'siapDijadwalkan' => $siapDijadwalkan,
+            'notifBaru' => $notifBaru,
             'tindakLanjut' => $tindakLanjut,
             'tindakLanjutInfo' => $tindakLanjutInfo,
             'jadwalCount' => $jadwalCount,

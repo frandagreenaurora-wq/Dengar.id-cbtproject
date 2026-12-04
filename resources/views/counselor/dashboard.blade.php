@@ -10,24 +10,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    {{--
-    ==========================================================
-    TEMPEL ROUTE DI SINI
-    ----------------------------------------------------------
-    Isi nama route Laravel kamu di array di bawah ini.
-    Selama route belum dibuat, link otomatis jadi "#"
-    sehingga halaman tidak error.
-    ==========================================================
-    --}}
     @php
         $routeNames = [
-            'beranda'    => 'counselor.dashboard',      // halaman ini (GET)
-            'kotakMasuk' => 'counselor.stories.index', // kotak masuk cerita
-            'jadwal'     => 'counselor.schedules.index',// jadwal konseling
-            'profil'     => 'counselor.profile',      // profil akun (belum ada halaman terpisah)
-            'cerita'     => 'counselor.stories.show',   // detail cerita (menerima id)
-            'jadwalShow' => 'counselor.schedules.index',// detail jadwal (belum ada; arahkan ke daftar)
-            'logout'     => 'logout',                   // route logout (method POST)
+            'beranda'    => 'counselor.dashboard',
+            'kotakMasuk' => 'counselor.stories.index',
+            'jadwal'     => 'counselor.schedules.index',
+            'profil'     => 'counselor.profile',
+            'cerita'     => 'counselor.stories.show',
+            'jadwalShow' => 'counselor.schedules.index',
+            'logout'     => 'logout',
         ];
 
         $url = function (string $key, $param = null) use ($routeNames) {
@@ -38,47 +29,7 @@
             return $param !== null ? route($name, $param) : route($name);
         };
 
-        // ---------- Data (kirim dari controller; nilai di bawah hanyalah cadangan/contoh) ----------
-        $active   = $active ?? 'beranda';
-        $nama     = $nama ?? (auth()->user()->name ?? 'Rina Wulandari');
-        $jabatan  = $jabatan ?? 'Guru BK';
-        $sapaan   = $sapaan ?? 'Ibu Rina';
-
-        $jam    = now()->hour;
-        $salam  = $salam ?? ($jam < 11 ? 'Selamat pagi' : ($jam < 15 ? 'Selamat siang' : ($jam < 18 ? 'Selamat sore' : 'Selamat malam')));
-        $tanggal = $tanggal ?? 'Senin, 18 November 2024';
-
-        $ceritaMasuk     = $ceritaMasuk ?? 3;
-        $ceritaMasukInfo = $ceritaMasukInfo ?? 'Cerita dalam kotak masuk';
-        $tindakLanjut     = $tindakLanjut ?? 1;
-        $tindakLanjutInfo = $tindakLanjutInfo ?? 'Menunggu persetujuan identitas';
-        $jadwalCount     = $jadwalCount ?? 2;
-        $jadwalInfo      = $jadwalInfo ?? 'Pertemuan mendatang di Ruang BK';
-
-        /*
-         * Item "Cerita yang perlu perhatian":
-         *  id, judul, kode (mis. C-023), kategori, status ('menunggu' | 'ditolak' | 'diproses' | 'ditanggapi')
-         */
-        $ceritaPerhatian = $ceritaPerhatian ?? [
-            ['id' => 23, 'judul' => 'Cemas menjelang persiapan PKL', 'kode' => 'C-023', 'kategori' => 'PKL',       'status' => 'menunggu'],
-            ['id' => 22, 'judul' => 'Sulit fokus saat belajar',      'kode' => 'C-022', 'kategori' => 'Akademik',  'status' => 'ditolak'],
-        ];
-
-        $statusLabel = [
-            'menunggu'   => 'Menunggu',
-            'ditolak'    => 'Ditolak',
-            'diproses'   => 'Diproses',
-            'ditanggapi' => 'Ditanggapi',
-        ];
-
-        $jadwalTerdekat = $jadwalTerdekat ?? [
-            'id'      => 1,
-            'tanggal' => '21 November 2024',
-            'siswa'   => 'Nadia Putri',
-            'topik'   => 'Pendampingan pengelolaan kecemasan',
-            'ruang'   => 'Ruang BK',
-            'catatan' => 'Identitas dibuka dengan persetujuan siswa.',
-        ];
+        
     @endphp
 
     <style>
@@ -385,6 +336,68 @@
             .topbar { justify-content: flex-end; }
             .content { padding: 20px 16px 32px; }
         }
+
+        /* Pop up notifikasi baru */
+        .notif-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(47, 61, 94, .45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 60;
+        }
+        .notif-modal-backdrop.is-open { display: flex; }
+        .notif-modal {
+            width: 100%;
+            max-width: 420px;
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(47, 61, 94, .2);
+        }
+        .notif-modal-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .notif-modal-ico {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #e9eefb;
+            color: var(--navy);
+            display: grid;
+            place-items: center;
+            flex: none;
+        }
+        .notif-modal h3 { font-size: .95rem; font-weight: 700; color: var(--navy); }
+        .notif-modal p { margin-top: 10px; font-size: .7rem; line-height: 1.6; color: var(--muted); }
+        .notif-modal-actions {
+            margin-top: 18px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .notif-btn {
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: .68rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--navy);
+        }
+        .notif-btn.primary {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: #fff;
+        }
+        .notif-btn.primary:hover { background: #26324f; }
     </style>
 </head>
 <body>
@@ -542,6 +555,49 @@
         </main>
     </div>
 </div>
+
+@if (($notifBaru ?? 0) > 0)
+<div class="notif-modal-backdrop is-open" id="notifPopup" role="dialog" aria-modal="true" aria-labelledby="notifPopupTitle">
+    <div class="notif-modal">
+        <div class="notif-modal-head">
+            <span class="notif-modal-ico">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            </span>
+            <h3 id="notifPopupTitle">Pemberitahuan Baru</h3>
+        </div>
+        <p>
+            @if (($ceritaBaru ?? 0) > 0 && ($siapDijadwalkan ?? 0) > 0)
+                Ada <strong>{{ $ceritaBaru }}</strong> cerita baru di kotak masuk dan <strong>{{ $siapDijadwalkan }}</strong> tindak lanjut yang sudah disetujui siswa serta siap dijadwalkan.
+            @elseif (($ceritaBaru ?? 0) > 0)
+                Ada <strong>{{ $ceritaBaru }}</strong> cerita baru di kotak masuk yang menunggu untuk ditinjau.
+            @else
+                Ada <strong>{{ $siapDijadwalkan }}</strong> permintaan tindak lanjut yang sudah disetujui siswa dan siap dijadwalkan.
+            @endif
+        </p>
+        <div class="notif-modal-actions">
+            <button type="button" class="notif-btn" id="closeNotifPopup">Tutup</button>
+            @if (($ceritaBaru ?? 0) > 0)
+                <a href="{{ $url('kotakMasuk') }}" class="notif-btn {{ ($siapDijadwalkan ?? 0) > 0 ? '' : 'primary' }}">Kotak Masuk</a>
+            @endif
+            @if (($siapDijadwalkan ?? 0) > 0)
+                <a href="{{ $url('jadwal') }}" class="notif-btn primary">Lihat Jadwal</a>
+            @endif
+        </div>
+    </div>
+</div>
+<script>
+    (function () {
+        var popup = document.getElementById('notifPopup');
+        var btnClose = document.getElementById('closeNotifPopup');
+        if (!popup) return;
+        function closePopup() { popup.classList.remove('is-open'); }
+        btnClose.addEventListener('click', closePopup);
+        popup.addEventListener('click', function (e) {
+            if (e.target === popup) closePopup();
+        });
+    })();
+</script>
+@endif
 </body>
 </html>
 

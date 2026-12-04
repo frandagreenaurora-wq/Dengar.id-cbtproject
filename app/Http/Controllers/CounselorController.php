@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Exports\CounselorsExport;
+use App\Imports\CounselorsImport;
 use App\Models\Counselor;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -133,5 +134,20 @@ class CounselorController extends Controller
     public function export()
     {
         return Excel::download(new CounselorsExport, 'counselors.xlsx');
+    }
+
+    public function import(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'file' => ['required', 'file', 'mimes:xlsx,xls,csv', 'max:5120'],
+        ]);
+
+        $import = new CounselorsImport;
+        Excel::import($import, $request->file('file'));
+
+        return redirect()->route('admin.counselors.index')->with(
+            'success',
+            "Import konselor selesai: {$import->importedCount} data ditambahkan, {$import->skippedCount} data dilewati."
+        );
     }
 }

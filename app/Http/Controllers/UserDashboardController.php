@@ -69,6 +69,9 @@ class UserDashboardController extends Controller
             'ruang' => 'Ruang BK · Gedung utama',
         ] : null;
 
+        $hasProgress = $student ? $student->progress()->exists() : false;
+        $myTestimonials = $user?->testimonials()->latest()->take(3)->get() ?? collect();
+
         return view('student.dashboard', [
             'user' => $user,
             'active' => 'beranda',
@@ -83,6 +86,8 @@ class UserDashboardController extends Controller
             'ceritaInfo' => $ceritaInfo,
             'ceritaTerbaru' => $ceritaTerbaru,
             'jadwalTerdekat' => $jadwalTerdekat,
+            'hasProgress' => $hasProgress,
+            'myTestimonials' => $myTestimonials,
         ]);
     }
 

@@ -1,31 +1,5 @@
-{{--
-    resources/views/siswa/profil.blade.php
 
-    ===== CARA MENYESUAIKAN ROUTE =====
-    Ubah nama route di array $routes di bawah agar sama dengan nama route
-    yang sudah ada di routes/web.php milikmu. Kalau nama route belum ada,
-    link otomatis jadi "#" (tidak error).
-
-    ===== CARA MENGIRIM DATA DARI CONTROLLER =====
-    return view('siswa.profil', [
-        'siswa' => [
-            'nama' => 'Nadia Putri', 'sekolah' => 'SMK Wikrama Bogor',
-            'nis' => '12309876', 'kelas' => 'PPLG XI-2',
-            'rayon' => 'Cicurug 3', 'email' => 'nadia@smkwikrama.sch.id',
-            'status' => 'Siswa aktif',
-        ],
-        'cerita' => 'Mengelola rasa cemas',
-        'perjalanan' => [
-            ['tanggal' => '18 November 2024', 'judul' => '...', 'deskripsi' => '...',
-             'status' => 'Berkembang', 'selesai' => true],
-        ],
-        'jadwal' => ['tanggal' => 'Kamis, 21 November 2024', 'waktu' => '10.00–10.30 WIB',
-                     'ruang' => 'Ruang BK', 'pendamping' => 'Ibu Rina'],
-    ]);
-    Semua variabel di atas opsional; kalau tidak dikirim, dipakai data contoh.
---}}
 @php
-    // ---- 1. NAMA ROUTE (sesuaikan dengan route-mu) ----
     $routes = [
         'beranda'       => 'user.dashboard',
         'tulis_cerita'  => 'student.stories.create',
@@ -37,40 +11,6 @@
     $url = fn ($key) => \Illuminate\Support\Facades\Route::has($routes[$key]) ? route($routes[$key]) : '#';
     $aktif = fn ($key) => request()->routeIs($routes[$key]);
 
-    // ---- 2. DATA (fallback ke data contoh) ----
-    $user = auth()->user();
-    $siswa = $siswa ?? [
-        'nama'    => $user->name ?? 'Nadia Putri',
-        'sekolah' => 'SMK Wikrama Bogor',
-        'nis'     => '12309876',
-        'kelas'   => 'PPLG XI-2',
-        'rayon'   => 'Cicurug 3',
-        'email'   => $user->email ?? 'nadia@smkwikrama.sch.id',
-        'status'  => 'Siswa aktif',
-    ];
-    $cerita = $cerita ?? 'Mengelola rasa cemas';
-    $perjalanan = $perjalanan ?? [
-        [
-            'tanggal'   => '18 November 2024',
-            'judul'     => 'Lebih siap menghadapi tantangan',
-            'deskripsi' => 'Mulai menerapkan latihan napas dan menyusun target kecil harian.',
-            'status'    => 'Berkembang',
-            'selesai'   => true,
-        ],
-        [
-            'tanggal'   => '11 November 2024',
-            'judul'     => 'Langkah pertama untuk bercerita',
-            'deskripsi' => 'Mengenali pemicu kecemasan dan menyepakati rencana pendampingan.',
-            'status'    => 'Sesi awal',
-            'selesai'   => false,
-        ],
-    ];
-    $jadwal = $jadwal ?? [
-        'tanggal'    => 'Kamis, 21 November 2024',
-        'waktu'      => '10.00–10.30 WIB',
-        'ruang'      => 'Ruang BK',
-        'pendamping' => 'Ibu Rina',
-    ];
 @endphp
 <!DOCTYPE html>
 <html lang="id">
@@ -276,6 +216,7 @@
         }
         .modal .field input:focus { outline: 2px solid var(--navy); outline-offset: 1px; }
         .modal .err { margin-top: 6px; font-size: 11px; color: #d6453f; }
+        .alert-ok { margin-top: 16px; padding: 12px 16px; border-radius: 10px; background: #e4f3ea; color: #25613f; font-size: 12px; font-weight: 500; }
         .modal .ok { margin-bottom: 12px; padding: 10px 12px; border-radius: 10px; background: #e4f3ea; color: #25613f; font-size: 12px; }
         .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
         .modal-actions button {
@@ -403,6 +344,10 @@
         <main class="content">
             <h1 class="page-title">Profil &amp; Perkembangan</h1>
             <p class="page-sub">Setiap langkah kecil adalah sebuah kemajuan.</p>
+
+            @if (session('success'))
+                <div class="alert-ok" role="status">{{ session('success') }}</div>
+            @endif
 
             {{-- Kartu profil --}}
             <section class="card profile" aria-label="Profil siswa">

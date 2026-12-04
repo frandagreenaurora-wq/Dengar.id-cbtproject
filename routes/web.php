@@ -14,7 +14,9 @@ use App\Http\Controllers\StudentController;
 use App\Http\Controllers\StudentNotificationController;
 use App\Http\Controllers\StudentProfileController;
 use App\Http\Controllers\StudentScheduleController;
+use App\Http\Controllers\StudentTestimonialController;
 use App\Http\Controllers\UserDashboardController;
+use App\Models\Testimonial;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -28,7 +30,15 @@ Route::get('/', function () {
         };
     }
 
-    return view('landingpage');
+    $testimonials = Testimonial::query()
+        ->where('status', 'approved')
+        ->latest()
+        ->take(6)
+        ->get();
+
+    return view('landingpage', [
+        'testimonials' => $testimonials,
+    ]);
 });
 
 Route::middleware('guest')->group(function () {
@@ -62,6 +72,8 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/student/profile', [StudentProfileController::class, 'profile'])->name('student.profile');
         Route::post('/student/profile/password', [StudentProfileController::class, 'updatePassword'])->name('student.profile.password');
+
+        Route::post('/student/testimonials', [StudentTestimonialController::class, 'store'])->name('student.testimonials.store');
     });
 
     // COUNSELOR
@@ -103,11 +115,13 @@ Route::middleware('auth')->group(function () {
 
         Route::get('admin/students/data', [StudentController::class, 'data'])->name('admin.students.data');
         Route::get('admin/students/export', [StudentController::class, 'export'])->name('admin.students.export.alt');
+        Route::post('admin/students/import', [StudentController::class, 'import'])->name('admin.students.import');
         Route::resource('admin/students', StudentController::class)->names('admin.students');
         Route::get('admin/students-export', [StudentController::class, 'export'])->name('admin.students.export');
 
         Route::get('admin/counselors/data', [CounselorController::class, 'data'])->name('admin.counselors.data');
         Route::get('admin/counselors/export', [CounselorController::class, 'export'])->name('admin.counselors.export.alt');
+        Route::post('admin/counselors/import', [CounselorController::class, 'import'])->name('admin.counselors.import');
         Route::resource('admin/counselors', CounselorController::class)->names('admin.counselors');
         Route::get('admin/counselors-export', [CounselorController::class, 'export'])->name('admin.counselors.export');
 

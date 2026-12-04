@@ -105,7 +105,7 @@ class StoryController extends Controller
             'story_category_id' => (int) $validated['story_category_id'],
             'title' => $validated['title'],
             'content' => $validated['content'],
-            'is_anonymous' => true, // cerita dikirim anonim; identitas dibagikan setelah persetujuan siswa
+            'is_anonymous' => true, 
             'status' => 'pending',
         ]);
 
